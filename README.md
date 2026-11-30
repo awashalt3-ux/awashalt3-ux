@@ -7,7 +7,7 @@ Développeur web indépendant et autodidacte. Je conçois des applications, des 
 Ma conviction : **le logiciel est meilleur quand il reste près de l'utilisateur**. C'est pour cela que je construis en priorité des outils **local-first**, sans compte obligatoire et sans envoi de données vers un serveur. J'apprends en construisant, et j'explore aussi **Python**, **Rust**, **C** et **C#** pour comprendre ce qui se passe sous le capot.
 
 <!-- STATS_ABOUT:START -->
-<sub>64 contributions · 52 commits · 11 dépôts publics · 6 étoiles · langage principal TypeScript — année 2026.</sub>
+<sub>63 contributions · 52 commits · 10 dépôts publics · 5 étoiles · langage principal TypeScript — année 2026.</sub>
 <!-- STATS_ABOUT:END -->
 
 <table>
@@ -130,10 +130,10 @@ Ma conviction : **le logiciel est meilleur quand il reste près de l'utilisateur
 
 <!-- STATS_BADGES:START -->
 <div align="center">
-  <img src="https://img.shields.io/badge/Contributions-64-c5f36b?style=for-the-badge&amp;labelColor=171a15" alt="64 contributions" />
+  <img src="https://img.shields.io/badge/Contributions-63-c5f36b?style=for-the-badge&amp;labelColor=171a15" alt="63 contributions" />
   <img src="https://img.shields.io/badge/Commits-52-c5f36b?style=for-the-badge&amp;labelColor=171a15" alt="52 commits" />
-  <img src="https://img.shields.io/badge/D%C3%A9p%C3%B4ts-11-c5f36b?style=for-the-badge&amp;labelColor=171a15" alt="11 dépôts" />
-  <img src="https://img.shields.io/badge/%C3%89toiles-6-c5f36b?style=for-the-badge&amp;labelColor=171a15" alt="6 étoiles" />
+  <img src="https://img.shields.io/badge/D%C3%A9p%C3%B4ts-10-c5f36b?style=for-the-badge&amp;labelColor=171a15" alt="10 dépôts" />
+  <img src="https://img.shields.io/badge/%C3%89toiles-5-c5f36b?style=for-the-badge&amp;labelColor=171a15" alt="5 étoiles" />
   <img src="https://img.shields.io/badge/Pull%20requests-0-c5f36b?style=for-the-badge&amp;labelColor=171a15" alt="0 pull requests" />
   <img src="https://img.shields.io/badge/Issues-0-c5f36b?style=for-the-badge&amp;labelColor=171a15" alt="0 issues" />
   <img src="https://img.shields.io/badge/Langage-TypeScript-c5f36b?style=for-the-badge&amp;labelColor=171a15" alt="Langage principal : TypeScript" />
@@ -162,7 +162,6 @@ Ma conviction : **le logiciel est meilleur quand il reste près de l'utilisateur
 | [**chronos**](https://github.com/awashalt3-ux/chronos) | C | 1 | 0 | 12 nov. |
 | [**port-scanner**](https://github.com/awashalt3-ux/port-scanner) | Python | 7 | 0 | 12 nov. |
 | [**cipher**](https://github.com/awashalt3-ux/cipher) | JavaScript | 3 | 1 | 11 nov. |
-| [**portfolio**](https://github.com/awashalt3-ux/portfolio) | HTML | 0 | 1 | 7 nov. |
 | [**task-manager**](https://github.com/awashalt3-ux/task-manager) | Python | 1 | 1 | 7 nov. |
 | [**webhook-manager**](https://github.com/awashalt3-ux/webhook-manager) | JavaScript | 1 | 1 | 7 nov. |
 <!-- STATS_REPOS:END -->
