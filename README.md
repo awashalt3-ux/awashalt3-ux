@@ -1,18 +1,4 @@
-<div align="center">
-  <a href="https://awashalt3-ux.github.io/portfolio/">
-    <img src="assets/banner.svg" alt="Orpheus / Web — développeur web indépendant" width="100%" />
-  </a>
 
-  <br /><br />
-
-  <a href="https://awashalt3-ux.github.io/portfolio/"><img src="https://img.shields.io/badge/Portfolio-voir%20le%20site-c5f36b?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=171a13&amp;labelColor=171a15" alt="Portfolio" /></a>
-  <a href="mailto:webdevorpheus@gmail.com"><img src="https://img.shields.io/badge/E--mail-écrire-10110f?style=for-the-badge&amp;logo=gmail&amp;logoColor=c5f36b&amp;labelColor=171a15" alt="E-mail" /></a>
-  <br />
-  <a href="https://github.com/awashalt3-ux?tab=repositories"><img src="https://img.shields.io/badge/Dépôts-parcourir-10110f?style=for-the-badge&amp;logo=github&amp;logoColor=f0f1e9&amp;labelColor=171a15" alt="Dépôts" /></a>
-  <img src="https://img.shields.io/badge/Discord-kpasswd-10110f?style=for-the-badge&amp;logo=discord&amp;logoColor=5865F2&amp;labelColor=171a15" alt="Discord : kpasswd" />
-</div>
-
-<br />
 
 ## <img src="assets/icons/account-outline.svg" width="20" height="20" alt="" /> À propos
 
