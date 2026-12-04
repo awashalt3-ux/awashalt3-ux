@@ -7,7 +7,7 @@ Développeur web indépendant et autodidacte. Je conçois des applications, des 
 Ma conviction : **le logiciel est meilleur quand il reste près de l'utilisateur**. C'est pour cela que je construis en priorité des outils **local-first**, sans compte obligatoire et sans envoi de données vers un serveur. J'apprends en construisant, et j'explore aussi **Python**, **Rust**, **C** et **C#** pour comprendre ce qui se passe sous le capot.
 
 <!-- STATS_ABOUT:START -->
-<sub>64 contributions · 53 commits · 10 dépôts publics · 5 étoiles · langage principal TypeScript — année 2026.</sub>
+<sub>70 contributions · 59 commits · 10 dépôts publics · 5 étoiles · langage principal TypeScript — année 2026.</sub>
 <!-- STATS_ABOUT:END -->
 
 <table>
@@ -130,8 +130,8 @@ Ma conviction : **le logiciel est meilleur quand il reste près de l'utilisateur
 
 <!-- STATS_BADGES:START -->
 <div align="center">
-  <img src="https://img.shields.io/badge/Contributions-64-c5f36b?style=for-the-badge&amp;labelColor=171a15" alt="64 contributions" />
-  <img src="https://img.shields.io/badge/Commits-53-c5f36b?style=for-the-badge&amp;labelColor=171a15" alt="53 commits" />
+  <img src="https://img.shields.io/badge/Contributions-70-c5f36b?style=for-the-badge&amp;labelColor=171a15" alt="70 contributions" />
+  <img src="https://img.shields.io/badge/Commits-59-c5f36b?style=for-the-badge&amp;labelColor=171a15" alt="59 commits" />
   <img src="https://img.shields.io/badge/D%C3%A9p%C3%B4ts-10-c5f36b?style=for-the-badge&amp;labelColor=171a15" alt="10 dépôts" />
   <img src="https://img.shields.io/badge/%C3%89toiles-5-c5f36b?style=for-the-badge&amp;labelColor=171a15" alt="5 étoiles" />
   <img src="https://img.shields.io/badge/Pull%20requests-0-c5f36b?style=for-the-badge&amp;labelColor=171a15" alt="0 pull requests" />
@@ -139,7 +139,7 @@ Ma conviction : **le logiciel est meilleur quand il reste près de l'utilisateur
   <img src="https://img.shields.io/badge/Langage-TypeScript-c5f36b?style=for-the-badge&amp;labelColor=171a15" alt="Langage principal : TypeScript" />
 </div>
 
-<p align="center"><sub>Chiffres exacts — mise à jour le 3 déc. 2026.</sub></p>
+<p align="center"><sub>Chiffres exacts — mise à jour le 4 déc. 2026.</sub></p>
 <!-- STATS_BADGES:END -->
 
 <br />
@@ -155,9 +155,9 @@ Ma conviction : **le logiciel est meilleur quand il reste près de l'utilisateur
 <!-- STATS_REPOS:START -->
 | Dépôt | Langage | Commits (an) | Étoiles | Dernière MAJ |
 | :-- | :-- | --: | --: | --: |
-| [**vela**](https://github.com/awashalt3-ux/vela) | TypeScript | 3 | 0 | 30 nov. |
+| [**paperforge**](https://github.com/awashalt3-ux/paperforge) | TypeScript | 17 | 1 | 4 déc. |
+| [**vela**](https://github.com/awashalt3-ux/vela) | TypeScript | 8 | 0 | 4 déc. |
 | [**stealerlog**](https://github.com/awashalt3-ux/stealerlog) | — | 0 | 0 | 30 nov. |
-| [**paperforge**](https://github.com/awashalt3-ux/paperforge) | TypeScript | 16 | 1 | 27 nov. |
 | [**GoPSC**](https://github.com/awashalt3-ux/GoPSC) | Go | 1 | 0 | 12 nov. |
 | [**chronos**](https://github.com/awashalt3-ux/chronos) | C | 1 | 0 | 12 nov. |
 | [**port-scanner**](https://github.com/awashalt3-ux/port-scanner) | Python | 7 | 0 | 12 nov. |
