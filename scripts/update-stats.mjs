@@ -1,20 +1,19 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 
 const TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "";
 const USERNAME = process.env.PROFILE_USER || "awashalt3-ux";
-const PROFILE_REPO = USERNAME;
 const TZ = "Europe/Paris";
 
 const C = {
-  bg: "#10110f",
-  panel: "#171a15",
-  border: "#2a2f25",
-  accent: "#c5f36b",
-  accent2: "#8ab43a",
-  text: "#f0f1e9",
-  muted: "#a2a99a",
-  dim: "#6b7465",
-  track: "#1b1f16",
+  bg: "#06070a",
+  panel: "#10182d",
+  border: "#28304a",
+  accent: "#96aeff",
+  accent2: "#7977ff",
+  text: "#f2f5ff",
+  muted: "#c0c8df",
+  dim: "#9daac7",
+  track: "#1a2137",
 };
 
 const UI = "'Segoe UI', system-ui, -apple-system, Arial, sans-serif";
@@ -37,10 +36,6 @@ query($login: String!) {
           }
         }
       }
-      commitContributionsByRepository(maxRepositories: 100) {
-        contributions { totalCount }
-        repository { nameWithOwner }
-      }
     }
     repositories(
       first: 100
@@ -51,18 +46,8 @@ query($login: String!) {
     ) {
       totalCount
       nodes {
-        name
-        nameWithOwner
-        description
-        stargazerCount
-        forkCount
-        pushedAt
-        primaryLanguage { name color }
         languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
           edges { size node { name color } }
-        }
-        defaultBranchRef {
-          target { ... on Commit { history { totalCount } } }
         }
       }
     }
@@ -105,10 +90,6 @@ function formatDate(d, opts = { day: "numeric", month: "short", year: "numeric" 
   return new Intl.DateTimeFormat("fr-FR", { ...opts, timeZone: TZ }).format(d);
 }
 
-function shortDate(d) {
-  return formatDate(d, { day: "numeric", month: "short" });
-}
-
 function formatBytes(bytes) {
   if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} Mo`;
   if (bytes >= 1024) return `${Math.round(bytes / 1024)} ko`;
@@ -119,16 +100,16 @@ function panelSvg(width, height, label, body) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(label)}">
   <defs>
     <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#171a15"/>
-      <stop offset="1" stop-color="#0d0f0b"/>
+      <stop offset="0" stop-color="#10182d"/>
+      <stop offset="1" stop-color="#080b13"/>
     </linearGradient>
     <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#c5f36b"/>
-      <stop offset="1" stop-color="#8ab43a"/>
+      <stop offset="0" stop-color="#96aeff"/>
+      <stop offset="1" stop-color="#7977ff"/>
     </linearGradient>
     <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#c5f36b" stop-opacity="0.16"/>
-      <stop offset="1" stop-color="#c5f36b" stop-opacity="0"/>
+      <stop offset="0" stop-color="#96aeff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#96aeff" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="18" fill="url(#panel)" stroke="#ffffff" stroke-opacity="0.09"/>
@@ -148,7 +129,7 @@ function languagesCard(languages, stats) {
   const startY = 96;
   const height = startY + top.length * rowH + 20;
   const trackX = 208;
-  const trackW = 800;
+  const trackW = 752;
   const all = languages.reduce((s, l) => s + l.size, 0) || 1;
 
   const rows = top.map((lang, i) => {
@@ -159,8 +140,8 @@ function languagesCard(languages, stats) {
   <text x="56" y="${y}" fill="${C.muted}" font-family="${MONO}" font-size="13">${esc(lang.name)}</text>
   <rect x="${trackX}" y="${y - 12}" width="${trackW}" height="10" rx="5" fill="${C.track}" stroke="#ffffff" stroke-opacity="0.05"/>
   <rect x="${trackX}" y="${y - 12}" width="${w}" height="10" rx="5" fill="url(#accent)" opacity="${(0.95 - i * 0.1).toFixed(2)}"/>
-  <text x="${trackX + trackW + 24}" y="${y}" fill="${C.accent}" font-family="${MONO}" font-size="13" text-anchor="end">${(share * 100).toFixed(1)}%</text>
-  <text x="${trackX + trackW + 30}" y="${y}" fill="${C.dim}" font-family="${MONO}" font-size="11">${esc(formatBytes(lang.size))}</text>`;
+  <text x="${trackX + trackW + 70}" y="${y}" fill="${C.accent}" font-family="${MONO}" font-size="13" text-anchor="end">${(share * 100).toFixed(1)}%</text>
+  <text x="${trackX + trackW + 92}" y="${y}" fill="${C.dim}" font-family="${MONO}" font-size="11">${esc(formatBytes(lang.size))}</text>`;
   });
 
   return panelSvg(
@@ -179,20 +160,20 @@ function activityCard(stats) {
   const weeks = stats.weeks;
   const cell = 13;
   const gap = 4;
-  const gx = 118;
+  const gx = 85;
   const gy = 88;
   const width = 1200;
   const height = gy + 7 * (cell + gap) - gap + 32;
-  const levels = ["#1b1f16", "#2f3a22", "#4d6128", "#7fa03a", "#c5f36b"];
+  const levels = ["#1a2137", "#293c71", "#415bb0", "#627fef", "#96aeff"];
 
   const levelFor = (n) => (n === 0 ? 0 : n === 1 ? 1 : n <= 3 ? 2 : n <= 6 ? 3 : 4);
 
   const cells = [];
   weeks.forEach((week, wi) => {
-    week.contributionDays.forEach((day, row) => {
+    week.contributionDays.forEach((day) => {
       const n = day.contributionCount;
       cells.push(
-        `  <rect x="${gx + wi * (cell + gap)}" y="${gy + row * (cell + gap)}" width="${cell}" height="${cell}" rx="3" fill="${levels[levelFor(n)]}"${n ? "" : ' stroke="#ffffff" stroke-opacity="0.04"'}><title>${esc(day.date)} · ${n}</title></rect>`
+        `  <rect x="${gx + wi * (cell + gap)}" y="${gy + new Date(day.date).getUTCDay() * (cell + gap)}" width="${cell}" height="${cell}" rx="3" fill="${levels[levelFor(n)]}"${n ? "" : ' stroke="#ffffff" stroke-opacity="0.04"'}><title>${esc(day.date)} · ${n}</title></rect>`
       );
     });
   });
@@ -223,7 +204,7 @@ function activityCard(stats) {
       `  <text x="${gx - 12}" y="${gy + row * (cell + gap) + cell - 3}" fill="${C.dim}" font-family="${MONO}" font-size="10" text-anchor="end">${label}</text>`
   );
 
-  const summaryX = 1060;
+  const summaryX = 1038;
   const summary = [
     `  <text x="${summaryX}" y="${gy + 30}" fill="${C.accent}" font-family="${UI}" font-size="30" font-weight="700">${stats.contributions}</text>`,
     `  <text x="${summaryX}" y="${gy + 50}" fill="${C.dim}" font-family="${MONO}" font-size="10" letter-spacing="1.1">CONTRIBUTIONS</text>`,
@@ -236,7 +217,7 @@ function activityCard(stats) {
     height,
     `Activité GitHub : ${stats.contributions} contributions sur l'année`,
     [
-      header(width, "Activité", `${stats.contributions} contributions · ${stats.year}`),
+      header(width, "Activité GitHub", "12 DERNIERS MOIS"),
       ...monthLabels,
       ...dayLabels,
       ...cells,
@@ -245,56 +226,10 @@ function activityCard(stats) {
   );
 }
 
-function aboutInner(stats) {
-  return `<sub>${stats.contributions} contributions · ${stats.commits} commits · ${stats.repos} dépôts publics · ${stats.stars} étoiles · langage principal ${stats.topLanguage} — année ${stats.year}.</sub>`;
-}
-
-function badgesInner(stats) {
-  return [
-    '<div align="center">',
-    `  <img src="https://img.shields.io/badge/Contributions-${stats.contributions}-c5f36b?style=for-the-badge&amp;labelColor=171a15" alt="${stats.contributions} contributions" />`,
-    `  <img src="https://img.shields.io/badge/Commits-${stats.commits}-c5f36b?style=for-the-badge&amp;labelColor=171a15" alt="${stats.commits} commits" />`,
-    `  <img src="https://img.shields.io/badge/D%C3%A9p%C3%B4ts-${stats.repos}-c5f36b?style=for-the-badge&amp;labelColor=171a15" alt="${stats.repos} dépôts" />`,
-    `  <img src="https://img.shields.io/badge/%C3%89toiles-${stats.stars}-c5f36b?style=for-the-badge&amp;labelColor=171a15" alt="${stats.stars} étoiles" />`,
-    `  <img src="https://img.shields.io/badge/Pull%20requests-${stats.prs}-c5f36b?style=for-the-badge&amp;labelColor=171a15" alt="${stats.prs} pull requests" />`,
-    `  <img src="https://img.shields.io/badge/Issues-${stats.issues}-c5f36b?style=for-the-badge&amp;labelColor=171a15" alt="${stats.issues} issues" />`,
-    `  <img src="https://img.shields.io/badge/Langage-${encodeURIComponent(stats.topLanguage)}-c5f36b?style=for-the-badge&amp;labelColor=171a15" alt="Langage principal : ${esc(stats.topLanguage)}" />`,
-    "</div>",
-    "",
-    `<p align="center"><sub>Chiffres exacts — mise à jour le ${formatDate(new Date())}.</sub></p>`,
-  ].join("\n");
-}
-
-function reposInner(stats) {
-  const rows = stats.repoRows
-    .map((r) => {
-      const lang = r.language ? r.language : "—";
-      return `| [**${r.name}**](https://github.com/${r.nameWithOwner}) | ${lang} | ${r.commits} | ${r.stars} | ${shortDate(r.pushedAt)} |`;
-    })
-    .join("\n");
-
-  return [
-    "| Dépôt | Langage | Commits (an) | Étoiles | Dernière MAJ |",
-    "| :-- | :-- | --: | --: | --: |",
-    rows,
-  ].join("\n");
-}
-
-function replaceBlock(text, startMarker, endMarker, inner) {
-  const escRe = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const re = new RegExp(`(${escRe(startMarker)})[\\s\\S]*?(${escRe(endMarker)})`, "m");
-  if (!re.test(text)) throw new Error(`Markers not found: ${startMarker} ... ${endMarker}`);
-  return text.replace(re, `$1\n${inner}\n$2`);
-}
-
 async function fetchStats() {
   const data = await gql(GQL_QUERY, { login: USERNAME });
   const user = data.user;
   const contrib = user.contributionsCollection;
-
-  const commitByRepo = new Map(
-    contrib.commitContributionsByRepository.map((c) => [c.repository.nameWithOwner, c.contributions.totalCount])
-  );
 
   const repos = user.repositories.nodes;
   const langMap = new Map();
@@ -307,20 +242,6 @@ async function fetchStats() {
   }
   const languages = [...langMap.values()].sort((a, b) => b.size - a.size);
 
-  const repoRows = repos
-    .filter((r) => r.name !== PROFILE_REPO)
-    .map((r) => ({
-      name: r.name,
-      nameWithOwner: r.nameWithOwner,
-      language: r.primaryLanguage?.name ?? null,
-      commits: commitByRepo.get(r.nameWithOwner) ?? 0,
-      stars: r.stargazerCount,
-      pushedAt: new Date(r.pushedAt),
-    }));
-
-  const stars = repos.reduce((s, r) => s + r.stargazerCount, 0);
-  const forks = repos.reduce((s, r) => s + r.forkCount, 0);
-
   return {
     contributions: contrib.contributionCalendar.totalContributions,
     commits: contrib.totalCommitContributions,
@@ -328,39 +249,21 @@ async function fetchStats() {
     issues: contrib.totalIssueContributions,
     reviews: contrib.totalPullRequestReviewContributions,
     repos: user.repositories.totalCount,
-    stars,
-    forks,
     languages,
     topLanguage: languages[0]?.name ?? "—",
     languageCount: languages.length,
     weeks: contrib.contributionCalendar.weeks,
-    repoRows,
-    year: new Date().getUTCFullYear(),
     updatedAt: new Date(),
   };
 }
 
 async function main() {
   const stats = await fetchStats();
-  console.log("Stats:", JSON.stringify({ ...stats, weeks: undefined, languages: stats.languages.slice(0, 5), repoRows: undefined }));
 
   mkdirSync("assets/cards", { recursive: true });
   writeFileSync("assets/cards/languages.svg", languagesCard(stats.languages, stats));
   writeFileSync("assets/cards/activity.svg", activityCard(stats));
 
-  let readme = readFileSync("README.md", "utf8");
-  const original = readme;
-
-  readme = replaceBlock(readme, "<!-- STATS_ABOUT:START -->", "<!-- STATS_ABOUT:END -->", aboutInner(stats));
-  readme = replaceBlock(readme, "<!-- STATS_BADGES:START -->", "<!-- STATS_BADGES:END -->", badgesInner(stats));
-  readme = replaceBlock(readme, "<!-- STATS_REPOS:START -->", "<!-- STATS_REPOS:END -->", reposInner(stats));
-
-  if (readme === original) {
-    console.log("No README changes.");
-  } else {
-    writeFileSync("README.md", readme);
-    console.log("README updated.");
-  }
 }
 
 main().catch((e) => {
