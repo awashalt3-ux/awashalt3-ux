@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "";
-const USERNAME = process.env.PROFILE_USER || "awashalt3-ux";
+const USERNAME = process.env.PROFILE_USER || "nationalstaat";
 const TZ = "Europe/Paris";
 
 const C = {
